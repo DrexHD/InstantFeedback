@@ -25,7 +25,7 @@ public class InstantFeedbackDataGenerator implements DataGeneratorEntrypoint {
     @Override
     public void buildRegistry(RegistrySetBuilder registryBuilder) {
         DataGeneratorEntrypoint.super.buildRegistry(registryBuilder);
-        registryBuilder.add(Registries.CONFIGURED_FEATURE, ModVegetationFeatures::bootstrap);
+        registryBuilder.add(Registries.FEATURE, ModVegetationFeatures::bootstrap);
         registryBuilder.add(Registries.PLACED_FEATURE, ModVegetationPlacements::bootstrap);
         registryBuilder.add(Registries.FROG_VARIANT, ModFrogVariants::bootstrap);
         registryBuilder.add(Registries.PIG_VARIANT, ModPigVariants::bootstrap);

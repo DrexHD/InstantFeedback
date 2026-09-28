@@ -11,7 +11,6 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.TreeFeature;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
@@ -35,11 +34,11 @@ public class FallenDarkOakTrunkPlacer extends TrunkPlacer {
     @Override
     public List<FoliagePlacer.FoliageAttachment> placeTrunk(
         WorldGenLevel level,
-        BiConsumer<BlockPos, BlockState> biConsumer,
+        BiConsumer<BlockPos, BlockState> trunkSetter,
         RandomSource randomSource,
-        int maxHeight,
+        int treeHeight,
         BlockPos origin,
-        TreeConfiguration treeConfiguration
+        TreeFeature tree
     ) {
         List<FoliagePlacer.FoliageAttachment> list = Lists.newArrayList();
         Direction fallDirection = Direction.values()[randomSource.nextInt(4) + 2];
@@ -52,20 +51,20 @@ public class FallenDarkOakTrunkPlacer extends TrunkPlacer {
 //        setDirtAt(level, biConsumer, randomSource, below.south().east(), treeConfiguration);
 
         BiConsumer<BlockPos, BlockState> transformedBiConsumer = (pos, state) -> {
-            biConsumer.accept(pos, state.setValue(RotatedPillarBlock.AXIS, fallDirection.getAxis()));
+            trunkSetter.accept(pos, state.setValue(RotatedPillarBlock.AXIS, fallDirection.getAxis()));
         };
 
         Direction direction = Direction.Plane.HORIZONTAL.getRandomDirection(randomSource);
-        int height = maxHeight - randomSource.nextInt(4);
+        int height = treeHeight - randomSource.nextInt(4);
         int k = 2 - randomSource.nextInt(3);
         int originX = origin.getX();
         int originY = origin.getY();
         int originZ = origin.getZ();
         int x = originX;
         int z = originZ;
-        int topY = originY + maxHeight - 1;
+        int topY = originY + treeHeight - 1;
 
-        for (int dy = 0; dy < maxHeight; dy++) {
+        for (int dy = 0; dy < treeHeight; dy++) {
             if (dy >= height && k > 0) {
                 x += direction.getStepX();
                 z += direction.getStepZ();
@@ -75,10 +74,10 @@ public class FallenDarkOakTrunkPlacer extends TrunkPlacer {
             int y = originY + dy;
             BlockPos pos = new BlockPos(x, y, z);
             if (TreeFeature.isAirOrLeaves(level, transform(pos, fallDirection, origin))) {
-                this.placeLog(level, transformedBiConsumer, randomSource, transform(pos, fallDirection, origin), treeConfiguration);
-                this.placeLog(level, transformedBiConsumer, randomSource, transform(pos.east(), fallDirection, origin), treeConfiguration);
-                this.placeLog(level, transformedBiConsumer, randomSource, transform(pos.south(), fallDirection, origin), treeConfiguration);
-                this.placeLog(level, transformedBiConsumer, randomSource, transform(pos.east().south(), fallDirection, origin), treeConfiguration);
+                this.placeLog(level, transformedBiConsumer, randomSource, transform(pos, fallDirection, origin), tree);
+                this.placeLog(level, transformedBiConsumer, randomSource, transform(pos.east(), fallDirection, origin), tree);
+                this.placeLog(level, transformedBiConsumer, randomSource, transform(pos.south(), fallDirection, origin), tree);
+                this.placeLog(level, transformedBiConsumer, randomSource, transform(pos.east().south(), fallDirection, origin), tree);
             }
         }
 
@@ -90,7 +89,7 @@ public class FallenDarkOakTrunkPlacer extends TrunkPlacer {
                     int t = randomSource.nextInt(3) + 2;
 
                     for (int u = 0; u < t; u++) {
-                        this.placeLog(level, transformedBiConsumer, randomSource, transformed(originX + dx, topY - u - 1, originZ + dz, fallDirection, origin), treeConfiguration);
+                        this.placeLog(level, transformedBiConsumer, randomSource, transformed(originX + dx, topY - u - 1, originZ + dz, fallDirection, origin), tree);
                     }
 
                     list.add(new FoliagePlacer.FoliageAttachment(transformed(x + dx, topY, z + dz, fallDirection, origin), 0, false));

@@ -3,18 +3,16 @@
   "criteria": {
     "ride_happy_ghast": {
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "minecraft:entity_type": "minecraft:happy_ghast",
-              "minecraft:location": {
-                "dimension": "minecraft:the_end"
-              }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "minecraft:happy_ghast",
+            "minecraft:location": {
+              "dimension": "minecraft:the_end"
             }
           }
-        ],
+        },
         "item": {}
       },
       "trigger": "minecraft:player_interacted_with_entity"

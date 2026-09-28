@@ -8,24 +8,21 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.data.worldgen.BlockStateProviders;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.data.worldgen.features.FeatureUtils;
 import net.minecraft.data.worldgen.features.VegetationFeatures;
 import net.minecraft.data.worldgen.placement.TreePlacements;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.util.valueproviders.ConstantInt;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.BlockPileFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.RandomSelectorFeature;
+import net.minecraft.world.level.levelgen.feature.SimpleBlockFeature;
+import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.WeightedPlacedFeature;
-import net.minecraft.world.level.levelgen.feature.configurations.BlockPileConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.RandomFeatureConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.featuresize.ThreeLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.DarkOakFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
@@ -39,41 +36,36 @@ import java.util.OptionalInt;
 
 public class ModVegetationFeatures {
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_PALE_PUMPKIN = ResourceKey.create(Registries.CONFIGURED_FEATURE, InstantFeedback.id("patch_pale_pumpkin"));
-    public static final ResourceKey<ConfiguredFeature<?, ?>> PALE_VEGETATION = ResourceKey.create(Registries.CONFIGURED_FEATURE, InstantFeedback.id("pale_vegetation"));
-    public static final ResourceKey<ConfiguredFeature<?, ?>> FALLEN_PALE_OAK_CREAKING = ResourceKey.create(Registries.CONFIGURED_FEATURE, InstantFeedback.id("fallen_pale_oak_creaking"));
-    public static final ResourceKey<ConfiguredFeature<?, ?>> PALE_GARDEN_VEGETATION = ResourceKey.create(Registries.CONFIGURED_FEATURE, InstantFeedback.id("pale_garden_vegetation"));
-    public static final ResourceKey<ConfiguredFeature<?, ?>> LEAF_LITTER = ResourceKey.create(Registries.CONFIGURED_FEATURE, InstantFeedback.id("leaf_litter"));
+    public static final ResourceKey<Feature> PATCH_PALE_PUMPKIN = ResourceKey.create(Registries.FEATURE, InstantFeedback.id("patch_pale_pumpkin"));
+    public static final ResourceKey<Feature> PALE_VEGETATION = ResourceKey.create(Registries.FEATURE, InstantFeedback.id("pale_vegetation"));
+    public static final ResourceKey<Feature> FALLEN_PALE_OAK_CREAKING = ResourceKey.create(Registries.FEATURE, InstantFeedback.id("fallen_pale_oak_creaking"));
+    public static final ResourceKey<Feature> PALE_GARDEN_VEGETATION = ResourceKey.create(Registries.FEATURE, InstantFeedback.id("pale_garden_vegetation"));
+    public static final ResourceKey<Feature> LEAF_LITTER = ResourceKey.create(Registries.FEATURE, InstantFeedback.id("leaf_litter"));
 
-    public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> bootstrapContext) {
+    public static void bootstrap(BootstrapContext<Feature> bootstrapContext) {
         HolderGetter<PlacedFeature> placedFeatures = bootstrapContext.lookup(Registries.PLACED_FEATURE);
         Holder<PlacedFeature> paleOakChecked = placedFeatures.getOrThrow(TreePlacements.PALE_OAK_CHECKED);
         Holder<PlacedFeature> paleOakCreakingChecked = placedFeatures.getOrThrow(TreePlacements.PALE_OAK_CREAKING_CHECKED);
         Holder<PlacedFeature> fallenPaleOakCreakingChecked = placedFeatures.getOrThrow(ModVegetationPlacements.FALLEN_PALE_OAK_CREAKING);
 
-        FeatureUtils.register(
-            bootstrapContext,
+        bootstrapContext.register(
             PATCH_PALE_PUMPKIN,
-            Feature.BLOCK_PILE,
-            new BlockPileConfiguration(
-                new WeightedStateProvider(
+            new BlockPileFeature(
+                Holder.direct(new WeightedStateProvider(
                     WeightedList.<BlockState>builder()
                         .add(ModBlocks.PALE_PUMPKIN.defaultBlockState(), 20)
                         .add(ModBlocks.CARVED_PALE_PUMPKIN.defaultBlockState().setValue(CarvedPalePumpkinBlock.FACING, Direction.NORTH), 1)
                         .add(ModBlocks.CARVED_PALE_PUMPKIN.defaultBlockState().setValue(CarvedPalePumpkinBlock.FACING, Direction.EAST), 1)
                         .add(ModBlocks.CARVED_PALE_PUMPKIN.defaultBlockState().setValue(CarvedPalePumpkinBlock.FACING, Direction.SOUTH), 1)
                         .add(ModBlocks.CARVED_PALE_PUMPKIN.defaultBlockState().setValue(CarvedPalePumpkinBlock.FACING, Direction.WEST), 1)
-                )
+                ))
             )
         );
 
-        HolderGetter<Biome> biomes = bootstrapContext.lookup(Registries.BIOME);
-        BlockStateProvider belowTrunkProvider = TreeConfiguration.defaultPlaceBelowTreeTrunkProvider(biomes);
-        FeatureUtils.register(
-            bootstrapContext,
+        var belowTrunkProvider = bootstrapContext.lookup(Registries.BLOCK_STATE_PROVIDER).getOrThrow(BlockStateProviders.SOIL_BENEATH_TREE);
+        bootstrapContext.register(
             PALE_VEGETATION,
-            Feature.SIMPLE_BLOCK,
-            new SimpleBlockConfiguration(
+            new SimpleBlockFeature(
                 new WeightedStateProvider(
                     WeightedList.<BlockState>builder()
                         .add(ModBlocks.PALE_ROSE.defaultBlockState(), 1)
@@ -84,14 +76,12 @@ public class ModVegetationFeatures {
             )
         );
 
-        FeatureUtils.register(
-            bootstrapContext,
+        bootstrapContext.register(
             FALLEN_PALE_OAK_CREAKING,
-            Feature.TREE,
-            new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(Blocks.PALE_OAK_LOG),
+            new TreeFeature.Builder(
+                BlockStateProvider.of(Blocks.PALE_OAK_LOG),
                 new FallenDarkOakTrunkPlacer(6, 2, 1),
-                BlockStateProvider.simple(Blocks.PALE_OAK_LEAVES),
+                BlockStateProvider.of(Blocks.PALE_OAK_LEAVES),
                 new DarkOakFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0)),
                 new ThreeLayersFeatureSize(1, 1, 0, 1, 2, OptionalInt.empty()),
                 belowTrunkProvider
@@ -101,11 +91,9 @@ public class ModVegetationFeatures {
                 .build()
         );
 
-        FeatureUtils.register(
-            bootstrapContext,
+        bootstrapContext.register(
             PALE_GARDEN_VEGETATION,
-            Feature.RANDOM_SELECTOR,
-            new RandomFeatureConfiguration(
+            new RandomSelectorFeature(
                 List.of(
                     new WeightedPlacedFeature(paleOakCreakingChecked, 0.2F),
                     new WeightedPlacedFeature(paleOakChecked, 0.8F),
@@ -115,11 +103,9 @@ public class ModVegetationFeatures {
             )
         );
 
-        FeatureUtils.register(
-            bootstrapContext,
+        bootstrapContext.register(
             LEAF_LITTER,
-            Feature.SIMPLE_BLOCK,
-            new SimpleBlockConfiguration(new WeightedStateProvider(VegetationFeatures.leafLitterPatchBuilder(1, 3)))
+            new SimpleBlockFeature(new WeightedStateProvider(VegetationFeatures.leafLitterPatchBuilder(1, 3)))
         );
     }
 

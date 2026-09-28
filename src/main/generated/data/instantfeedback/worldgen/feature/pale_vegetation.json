@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "type": "minecraft:weighted",
+    "entries": [
+      {
+        "data": "instantfeedback:pale_rose",
+        "weight": 1
+      },
+      {
+        "data": "instantfeedback:pale_bush",
+        "weight": 5
+      },
+      {
+        "data": "instantfeedback:tall_pale_bush",
+        "weight": 5
+      },
+      {
+        "data": "minecraft:pale_moss_carpet",
+        "weight": 10
+      }
+    ]
+  }
+}

@@ -19,17 +19,25 @@ import java.util.function.Function;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
 
 public class ModBlocks {
-
     public static final Block SULFUR_TORCH = register(
         ModBlockItemIds.SULFUR_TORCH,
         properties -> new TorchBlock(InstantFeedback.SULFUR_FLAME, properties),
-        BlockBehaviour.Properties.ofFullCopy(Blocks.SOUL_TORCH)
+        BlockBehaviour.Properties.of()
+            .noCollision()
+            .instabreak()
+            .lightLevel(state -> 10)
+            .sound(SoundType.WOOD)
+            .pushReaction(PushReaction.POPPED)
     );
-
     public static final Block SULFUR_WALL_TORCH = register(
         ModBlockIds.SULFUR_WALL_TORCH,
         properties -> new WallTorchBlock(InstantFeedback.SULFUR_FLAME, properties),
-        BlockBehaviour.Properties.ofFullCopy(Blocks.SOUL_WALL_TORCH)
+        wallVariant(SULFUR_TORCH, true)
+            .noCollision()
+            .instabreak()
+            .lightLevel(state -> 10)
+            .sound(SoundType.WOOD)
+            .pushReaction(PushReaction.POPPED)
     );
 
     public static final Block SULFUR_LANTERN = register(
@@ -52,13 +60,13 @@ public class ModBlocks {
 
     public static final Block PALE_PUMPKIN = register(
         ModBlockItemIds.PALE_PUMPKIN,
-        PalePumpkinBlock::new,
+        Block::new,
         BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_LIGHT_GRAY)
             .instrument(NoteBlockInstrument.DIDGERIDOO)
             .strength(1.0F)
             .sound(SoundType.WOOD)
-            .pushReaction(PushReaction.DESTROY)
+            .pushReaction(PushReaction.POPPED)
     );
 
     public static final Block CARVED_PALE_PUMPKIN = register(
@@ -69,7 +77,7 @@ public class ModBlocks {
             .strength(1.0F)
             .sound(SoundType.WOOD)
             .isValidSpawn(Blocks::always)
-            .pushReaction(PushReaction.DESTROY)
+            .pushReaction(PushReaction.POPPED)
     );
 
     public static final Block PALE_ROSE = register(
@@ -81,7 +89,7 @@ public class ModBlocks {
             .instabreak()
             .sound(SoundType.GRASS)
             .offsetType(BlockBehaviour.OffsetType.XZ)
-            .pushReaction(PushReaction.DESTROY));
+            .pushReaction(PushReaction.POPPED));
 
     public static final Block PALE_BUSH = register(
         ModBlockItemIds.PALE_BUSH,
@@ -94,7 +102,7 @@ public class ModBlocks {
             .sound(SoundType.GRASS)
             .offsetType(BlockBehaviour.OffsetType.XZ)
             .ignitedByLava()
-            .pushReaction(PushReaction.DESTROY)
+            .pushReaction(PushReaction.POPPED)
     );
 
     public static final Block TALL_PALE_BUSH = register(
@@ -108,7 +116,7 @@ public class ModBlocks {
             .sound(SoundType.GRASS)
             .offsetType(BlockBehaviour.OffsetType.XZ)
             .ignitedByLava()
-            .pushReaction(PushReaction.DESTROY)
+            .pushReaction(PushReaction.POPPED)
     );
 
     public static final Block CERULEAN_FROGLIGHT = register(
@@ -132,7 +140,7 @@ public class ModBlocks {
             .sound(SoundType.VINE)
             .lightLevel(GlowLichenBlock.emission(4))
             .ignitedByLava()
-            .pushReaction(PushReaction.DESTROY)
+            .pushReaction(PushReaction.POPPED)
     );
 
     public static final Block POTTED_PALE_BUSH = register(ModBlockIds.POTTED_PALE_BUSH,
@@ -181,6 +189,14 @@ public class ModBlocks {
 
     private static Block register(BlockItemId id, BlockBehaviour.Properties properties) {
         return register(id.block(), Block::new, properties);
+    }
+
+    private static BlockBehaviour.Properties wallVariant(Block standingBlock, boolean copyName) {
+        BlockBehaviour.Properties wallProperties = BlockBehaviour.Properties.of().overrideLootTable(standingBlock.getLootTable());
+        if (copyName) {
+            wallProperties = wallProperties.overrideDescription(standingBlock.getDescriptionId());
+        }
+        return wallProperties;
     }
 
 }

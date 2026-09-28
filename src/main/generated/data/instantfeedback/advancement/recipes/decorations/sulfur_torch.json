@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "instantfeedback:sulfur_torch"
+        "recipes": "instantfeedback:sulfur_torch"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

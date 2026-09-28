@@ -36,7 +36,7 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
         //noinspection removal
         Advancement.Builder.advancement()
             .parent(Identifier.withDefaultNamespace("end/kill_dragon"))
-            .display(Items.HARNESS.white(), Component.translatable("advancement.instantfeedback.end.ride_happy_ghast.title"), Component.translatable("advancement.instantfeedback.end.ride_happy_ghast.description"), null, AdvancementType.CHALLENGE, true, true, false)
+            .display(Items.HARNESS.white(), Component.translatable("advancement.instantfeedback.end.ride_happy_ghast.title"), Component.translatable("advancement.instantfeedback.end.ride_happy_ghast.description"), AdvancementType.CHALLENGE, true, true, false)
             .addCriterion(
                 "ride_happy_ghast",
                 PlayerInteractTrigger.TriggerInstance.itemUsedOnEntity(
@@ -46,7 +46,7 @@ public class ModAdvancementProvider extends FabricAdvancementProvider {
                     ))
                 )
             )
-            .save(consumer, InstantFeedback.id("end/ride_happy_ghast").toString());
+            .save(consumer, InstantFeedback.id("end/ride_happy_ghast"));
 
     }
 }

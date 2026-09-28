@@ -8,11 +8,10 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.*;
 
 import java.util.List;
@@ -26,7 +25,7 @@ public class ModVegetationPlacements {
     public static final ResourceKey<PlacedFeature> PATCH_LEAF_LITTER = ResourceKey.create(Registries.PLACED_FEATURE, InstantFeedback.id("patch_leaf_litter"));
 
     public static void bootstrap(BootstrapContext<PlacedFeature> bootstrapContext) {
-        HolderGetter<ConfiguredFeature<?, ?>> holderGetter = bootstrapContext.lookup(Registries.CONFIGURED_FEATURE);
+        HolderGetter<Feature> holderGetter = bootstrapContext.lookup(Registries.FEATURE);
         var palePumpkinPatch = holderGetter.getOrThrow(ModVegetationFeatures.PATCH_PALE_PUMPKIN);
         var paleVegetation = holderGetter.getOrThrow(ModVegetationFeatures.PALE_VEGETATION);
         var fallenPaleOakCreaking = holderGetter.getOrThrow(ModVegetationFeatures.FALLEN_PALE_OAK_CREAKING);
@@ -41,7 +40,7 @@ public class ModVegetationPlacements {
             InSquarePlacement.spread(),
             PlacementUtils.HEIGHTMAP,
             BiomeFilter.biome(),
-            BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE, BlockPredicate.matchesBlocks(Direction.DOWN.getUnitVec3i(), List.of(Blocks.GRASS_BLOCK))))
+            BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE, BlockPredicate.matchesBlocks(Direction.DOWN, (Blocks.GRASS_BLOCK))))
         );
         PlacementUtils.register(
             bootstrapContext,
@@ -52,8 +51,8 @@ public class ModVegetationPlacements {
             PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
             BiomeFilter.biome(),
             CountPlacement.of(164),
-            RandomOffsetPlacement.ofTriangle(16, 8),
-            BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE, BlockPredicate.matchesBlocks(Direction.DOWN.getUnitVec3i(), List.of(Blocks.GRASS_BLOCK))))
+            OffsetPlacement.ofTriangle(16, 8),
+            BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE, BlockPredicate.matchesBlocks(Direction.DOWN, Blocks.GRASS_BLOCK)))
         );
         PlacementUtils.register(bootstrapContext, FALLEN_PALE_OAK_CREAKING, fallenPaleOakCreaking, PlacementUtils.filteredByBlockSurvival(Blocks.PALE_OAK_SAPLING));
 
@@ -75,11 +74,11 @@ public class ModVegetationPlacements {
             Util.copyAndAdd(
                 VegetationPlacements.worldSurfaceSquaredWithCount(2),
                 CountPlacement.of(32),
-                RandomOffsetPlacement.ofTriangle(7, 3),
+                OffsetPlacement.ofTriangle(7, 3),
                 BlockPredicateFilter.forPredicate(
                     BlockPredicate.allOf(
                         BlockPredicate.ONLY_IN_AIR_PREDICATE,
-                        BlockPredicate.matchesBlocks(Direction.DOWN.getUnitVec3i(), Blocks.GRASS_BLOCK, Blocks.PALE_MOSS_BLOCK))
+                        BlockPredicate.matchesBlocks(Direction.DOWN, Blocks.GRASS_BLOCK, Blocks.PALE_MOSS_BLOCK))
                 )
             )
         );

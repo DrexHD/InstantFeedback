@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "instantfeedback:sulfur_lantern"
+        "recipes": "instantfeedback:sulfur_lantern"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

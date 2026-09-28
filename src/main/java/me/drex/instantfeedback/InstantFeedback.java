@@ -41,7 +41,7 @@ import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.DamageSourceCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -113,7 +113,7 @@ public class InstantFeedback implements ModInitializer {
                 tableBuilder.modifyPools(builder -> {
                     builder.add(
                         LootItem.lootTableItem(ModItems.CERULEAN_FROGLIGHT)
-                            .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1.0F)))
+                            .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)))
                             .when(DamageSourceCondition.hasDamageSource(
                                 net.minecraft.advancements.predicates.DamageSourcePredicate.Builder.damageType()
                                     .source(

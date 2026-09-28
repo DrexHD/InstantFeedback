@@ -4,6 +4,7 @@ import me.drex.instantfeedback.config.ConfigManager;
 import me.drex.instantfeedback.item.component.ModDataComponents;
 import me.drex.instantfeedback.item.component.SavedTime;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.attribute.EnvironmentAttributes;
@@ -47,7 +48,7 @@ public class ClockItem extends Item {
                 itemStack.consume(1, player);
                 savedTimeClock.set(ModDataComponents.SAVED_TIME, savedTime);
                 if (!player.getInventory().add(savedTimeClock)) {
-                    player.drop(savedTimeClock, false);
+                    player.drop(savedTimeClock, false, Prediction.PREDICTED);
                 }
             }
             return InteractionResult.SUCCESS;

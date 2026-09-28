@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:block_pile",
+  "state_provider": {
+    "type": "minecraft:weighted",
+    "entries": [
+      {
+        "data": "instantfeedback:pale_pumpkin",
+        "weight": 20
+      },
+      {
+        "data": "instantfeedback:carved_pale_pumpkin",
+        "weight": 1
+      },
+      {
+        "data": {
+          "id": "instantfeedback:carved_pale_pumpkin",
+          "properties": {
+            "facing": "east"
+          }
+        },
+        "weight": 1
+      },
+      {
+        "data": {
+          "id": "instantfeedback:carved_pale_pumpkin",
+          "properties": {
+            "facing": "south"
+          }
+        },
+        "weight": 1
+      },
+      {
+        "data": {
+          "id": "instantfeedback:carved_pale_pumpkin",
+          "properties": {
+            "facing": "west"
+          }
+        },
+        "weight": 1
+      }
+    ]
+  }
+}

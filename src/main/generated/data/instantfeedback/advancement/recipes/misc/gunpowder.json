@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "instantfeedback:gunpowder"
+        "recipes": "instantfeedback:gunpowder"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

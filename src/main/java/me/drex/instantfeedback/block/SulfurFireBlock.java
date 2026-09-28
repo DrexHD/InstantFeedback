@@ -1,6 +1,5 @@
 package me.drex.instantfeedback.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.LevelReader;
@@ -11,15 +10,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class SulfurFireBlock extends BaseFireBlock {
-    public static final MapCodec<SulfurFireBlock> CODEC = simpleCodec(SulfurFireBlock::new);
-
     public SulfurFireBlock(BlockBehaviour.Properties properties) {
         super(properties, 2.0F);
-    }
-
-    @Override
-    protected MapCodec<? extends SulfurFireBlock> codec() {
-        return CODEC;
     }
 
     @Override

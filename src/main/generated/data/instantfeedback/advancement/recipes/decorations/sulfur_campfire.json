@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "instantfeedback:sulfur_campfire"
+        "recipes": "instantfeedback:sulfur_campfire"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
