@@ -3,10 +3,9 @@ package me.drex.instantfeedback.config;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import me.drex.instantfeedback.InstantFeedback;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.util.ExtraCodecs;
 import org.jspecify.annotations.Nullable;
-
-import net.minecraft.resources.RegistryOps;
 
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
@@ -24,8 +23,7 @@ public record ConfigEnabledResourceCondition(String option) implements ResourceC
     }
 
     @Override
-    public boolean test(RegistryOps.@Nullable RegistryInfoLookup registryInfo) {
+    public boolean test(HolderGetter.@Nullable Provider provider) {
         return ConfigManager.enabledFeatures().contains(option);
     }
-
 }

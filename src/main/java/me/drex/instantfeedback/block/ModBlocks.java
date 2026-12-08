@@ -10,6 +10,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -26,7 +27,7 @@ public class ModBlocks {
             .noCollision()
             .instabreak()
             .lightLevel(state -> 10)
-            .sound(SoundType.WOOD)
+            .sound(BlockSoundSets.WOOD)
             .pushReaction(PushReaction.POPPED)
     );
     public static final Block SULFUR_WALL_TORCH = register(
@@ -36,7 +37,7 @@ public class ModBlocks {
             .noCollision()
             .instabreak()
             .lightLevel(state -> 10)
-            .sound(SoundType.WOOD)
+            .sound(BlockSoundSets.WOOD)
             .pushReaction(PushReaction.POPPED)
     );
 
@@ -65,7 +66,7 @@ public class ModBlocks {
             .mapColor(MapColor.COLOR_LIGHT_GRAY)
             .instrument(NoteBlockInstrument.DIDGERIDOO)
             .strength(1.0F)
-            .sound(SoundType.WOOD)
+            .sound(BlockSoundSets.WOOD)
             .pushReaction(PushReaction.POPPED)
     );
 
@@ -75,7 +76,7 @@ public class ModBlocks {
         BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_LIGHT_GRAY)
             .strength(1.0F)
-            .sound(SoundType.WOOD)
+            .sound(BlockSoundSets.WOOD)
             .isValidSpawn(Blocks::always)
             .pushReaction(PushReaction.POPPED)
     );
@@ -84,10 +85,10 @@ public class ModBlocks {
         ModBlockItemIds.PALE_ROSE,
         properties -> new FlowerBlock(MobEffects.GLOWING, 5.0F, properties),
         BlockBehaviour.Properties.of()
-            .mapColor(DyeColor.WHITE)
+            .mapColor(MapColor.QUARTZ)
             .noCollision()
             .instabreak()
-            .sound(SoundType.GRASS)
+            .sound(BlockSoundSets.GRASS)
             .offsetType(BlockBehaviour.OffsetType.XZ)
             .pushReaction(PushReaction.POPPED));
 
@@ -99,7 +100,7 @@ public class ModBlocks {
             .replaceable()
             .noCollision()
             .instabreak()
-            .sound(SoundType.GRASS)
+            .sound(BlockSoundSets.GRASS)
             .offsetType(BlockBehaviour.OffsetType.XZ)
             .ignitedByLava()
             .pushReaction(PushReaction.POPPED)
@@ -113,7 +114,7 @@ public class ModBlocks {
             .replaceable()
             .noCollision()
             .instabreak()
-            .sound(SoundType.GRASS)
+            .sound(BlockSoundSets.GRASS)
             .offsetType(BlockBehaviour.OffsetType.XZ)
             .ignitedByLava()
             .pushReaction(PushReaction.POPPED)
@@ -125,7 +126,7 @@ public class ModBlocks {
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_LIGHT_BLUE)
                     .strength(0.3f)
-                    .sound(SoundType.FROGLIGHT)
+                    .sound(BlockSoundSets.FROGLIGHT)
                     .lightLevel(blockStatex -> 15)
     );
 
@@ -137,7 +138,7 @@ public class ModBlocks {
             .replaceable()
             .noCollision()
             .strength(0.2F)
-            .sound(SoundType.VINE)
+            .sound(BlockSoundSets.VINE)
             .lightLevel(GlowLichenBlock.emission(4))
             .ignitedByLava()
             .pushReaction(PushReaction.POPPED)

@@ -31,8 +31,8 @@ public abstract class CampfireBlockEntityMixin {
                 var builder = Consumable.builder()
                     .consumeSeconds(consumable.consumeSeconds())
                     .animation(consumable.animation())
-                    .sound(consumable.sound())
                     .hasConsumeParticles(consumable.hasConsumeParticles());
+                consumable.sound().ifPresent(builder::sound);
                 consumable.onConsumeEffects().forEach(builder::onConsume);
                 builder.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.NAUSEA, 160, 0)));
                 return builder.build();
